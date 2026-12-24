@@ -45,16 +45,22 @@ const LEVELS = {
   }
 }
 
-const MOVES = {
-  arrowup: { row: -1, column: 0 },
-  w: { row: -1, column: 0 },
-  arrowdown: { row: 1, column: 0 },
-  s: { row: 1, column: 0 },
-  arrowleft: { row: 0, column: LEFT },
-  a: { row: 0, column: LEFT },
-  arrowright: { row: 0, column: RIGHT },
-  d: { row: 0, column: RIGHT }
+const STEP_UP = { row: -1, column: 0 }
+const STEP_DOWN = { row: 1, column: 0 }
+const STEP_LEFT = { row: 0, column: LEFT }
+const STEP_RIGHT = { row: 0, column: RIGHT }
+
+const KEY_STEPS = {
+  arrowup: STEP_UP,
+  w: STEP_UP,
+  arrowdown: STEP_DOWN,
+  s: STEP_DOWN,
+  arrowleft: STEP_LEFT,
+  a: STEP_LEFT,
+  arrowright: STEP_RIGHT,
+  d: STEP_RIGHT
 }
+const SWIPE_DISTANCE = 24 // pixels
 
 const board = document.querySelector('#board')
 const winScore = document.querySelector('#win')
@@ -73,6 +79,7 @@ let tick = 0
 let level
 let wins = 0
 let deaths = 0
+let swipeStart = null
 
 const placeDuck = () => {
   duck.element.style.gridRow = duck.row
@@ -156,9 +163,9 @@ const moveTraffic = () => {
   checkHit()
 }
 
-const moveDuck = (move) => {
-  const row = duck.row + move.row
-  const column = duck.column + move.column
+const moveDuck = (step) => {
+  const row = duck.row + step.row
+  const column = duck.column + step.column
   if (row > START_ROW || column < 1 || column > COLUMNS) return
 
   if (row === WATER_ROW) {
@@ -183,13 +190,37 @@ const selectLevel = (selectedLevel) => {
 }
 
 document.addEventListener('keydown', (event) => {
-  const move = MOVES[event.key.toLowerCase()]
-  if (!move || event.ctrlKey || event.metaKey || event.altKey) return
+  const step = KEY_STEPS[event.key.toLowerCase()]
+  if (!step || event.ctrlKey || event.metaKey || event.altKey) return
 
   event.preventDefault()
   // One step per key press: holding a key must not rush the duck across.
-  if (!event.repeat) moveDuck(move)
+  if (!event.repeat) moveDuck(step)
 })
+
+document.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.pointerType === 'mouse') return
+  swipeStart = { x: event.clientX, y: event.clientY }
+})
+
+document.addEventListener('pointermove', (event) => {
+  if (!event.isPrimary || !swipeStart) return
+
+  const x = event.clientX - swipeStart.x
+  const y = event.clientY - swipeStart.y
+  if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE_DISTANCE) return
+
+  // One step per swipe, like one step per key press.
+  swipeStart = null
+  if (Math.abs(x) > Math.abs(y)) moveDuck(x > 0 ? STEP_RIGHT : STEP_LEFT)
+  else moveDuck(y > 0 ? STEP_DOWN : STEP_UP)
+})
+
+const endSwipe = () => {
+  swipeStart = null
+}
+document.addEventListener('pointerup', endSwipe)
+document.addEventListener('pointercancel', endSwipe)
 
 darkModeButton.addEventListener('click', () => {
   const isDark = document.body.classList.toggle('dark')

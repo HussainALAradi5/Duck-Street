@@ -8,7 +8,7 @@ A small browser game inspired by Frogger. You are a duck who wants to reach the 
 
 ## How to play
 
-Open `index.html` in a browser. There is nothing to install or build. You need a keyboard.
+Open `index.html` in a browser. There is nothing to install or build.
 
 | Key                | Move  |
 | ------------------ | ----- |
@@ -17,7 +17,9 @@ Open `index.html` in a browser. There is nothing to install or build. You need a
 | `A` or arrow left  | left  |
 | `D` or arrow right | right |
 
-- Each key press moves the duck one step; holding a key does not repeat it.
+On a phone or tablet, swipe anywhere on the page in the direction you want to go.
+
+- Each key press or swipe moves the duck one step; holding does not repeat it.
 - Reaching the water adds 1 to the winning score.
 - Touching a car, taxi, truck or bus adds 1 to the death score.
 - After either one, the duck goes back to the start and a new round begins.
@@ -38,6 +40,7 @@ Trucks and buses take up two columns, so they are harder to get around. Each lev
 - Random car colors
 - Winning and death scores
 - Dark mode
+- Keyboard and swipe controls
 - Layout that fits phones, tablets and large screens
 
 Future idea: random events, such as a bull.

@@ -37,6 +37,11 @@ body {
   background-blend-mode: multiply;
 }
 
+/* Swipes move the duck, so they must not scroll the page. */
+.game-page {
+  touch-action: pinch-zoom;
+}
+
 /* The street picture is 8:5, so the width also follows the window height. */
 .game {
   width: min(100%, max(20rem, (100dvh - 7rem) * 1.6));
