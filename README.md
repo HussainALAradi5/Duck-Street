@@ -2,13 +2,15 @@
 
 A small browser game inspired by Frogger. You are a duck who wants to reach the water: cross the street without getting hit by the traffic.
 
+**[Play Duck Street](https://hussainalaradi5.github.io/Duck-Street/)**
+
 ![Duck Street in light mode](./materials/images/Gameplay/light-mode.jpg)
 
 ![Duck Street in dark mode](./materials/images/Gameplay/dark-mode.jpg)
 
 ## How to play
 
-Open `index.html` in a browser. There is nothing to install or build.
+[Play it online](https://hussainalaradi5.github.io/Duck-Street/), or download the project and open `index.html` in a browser. There is nothing to install or build.
 
 | Key                | Move  |
 | ------------------ | ----- |
