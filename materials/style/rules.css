@@ -1,0 +1,35 @@
+.rules {
+  max-width: 40rem;
+  margin-top: 10vh;
+  padding: 1.5rem 2rem 2rem;
+  font-size: 1.25rem;
+}
+
+.rules h1 {
+  margin-top: 0;
+}
+
+.rules ol {
+  padding-left: 1.5rem;
+}
+
+.rules li {
+  margin-bottom: 0.6rem;
+}
+
+/* Phones and small tablets held upright: square cells, full-width buttons. */
+@media (max-width: 46rem) and (orientation: portrait) {
+  .rules {
+    margin-top: 0;
+    padding: 1.25rem;
+  }
+}
+
+/* Short windows, such as phones held sideways: the HUD moves beside the board. */
+@media (max-height: 40rem) and (orientation: landscape) {
+  .rules {
+    margin-top: 0;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}

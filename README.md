@@ -4,13 +4,13 @@ A small browser game inspired by Frogger. You are a duck who wants to reach the 
 
 **[Play Duck Street](https://hussainalaradi5.github.io/Duck-Street/)**
 
-![Duck Street in light mode](./materials/images/Gameplay/light-mode.jpg)
+![Duck Street in light mode](./materials/images/screenshots/light-mode.jpg)
 
-![Duck Street in dark mode](./materials/images/Gameplay/dark-mode.jpg)
+![Duck Street in dark mode](./materials/images/screenshots/dark-mode.jpg)
 
 ## How to play
 
-[Play it online](https://hussainalaradi5.github.io/Duck-Street/), or download the project and open `index.html` in a browser. There is nothing to install or build.
+[Play it online](https://hussainalaradi5.github.io/Duck-Street/).
 
 | Key                | Move  |
 | ------------------ | ----- |
@@ -34,7 +34,7 @@ On a phone or tablet, swipe anywhere on the page in the direction you want to go
 | 2     | Two-way street with more cars, slow long trucks and a fast taxi                           |
 | 3     | Two-way street with two long buses in each bus lane, faster cars and one very fast car    |
 
-Trucks and buses take up two columns, so they are harder to get around. Each level's lanes are listed in `LEVELS` at the top of `script.js`.
+Trucks and buses take up two columns, so they are harder to get around. Each level's lanes are listed in `src/constants/traffic/levels.constants.js`.
 
 ## Features
 
@@ -51,13 +51,28 @@ Future idea: random events, such as a bull.
 
 HTML, CSS and plain JavaScript.
 
-| File                             | What it holds                   |
-| -------------------------------- | ------------------------------- |
-| `index.html`                     | the game page                   |
-| `second.html`                    | the rules page                  |
-| `script.js`                      | the game logic                  |
-| `materials/style/style.css`      | the styles for both pages       |
-| `materials/images/backgrounds/`  | the street and pond backgrounds |
+| Path                     | What it holds                                            |
+| ------------------------ | -------------------------------------------------------- |
+| `index.html`             | the game page                                            |
+| `rules.html`             | the rules page                                           |
+| `src/main.js`            | starts the game                                          |
+| `src/constants/`         | board size, levels, vehicles and controls                |
+| `src/services/`          | the game rules and the traffic                           |
+| `src/components/`        | what is drawn: duck, vehicles, scores and buttons        |
+| `src/controllers/`       | keyboard, swipe and button input                         |
+| `src/utilities/`         | small helpers                                            |
+| `materials/style/`       | styles: shared, game, HUD and rules page                 |
+| `materials/images/`      | backgrounds, duck, vehicles and screenshots              |
+
+## Run it on your computer
+
+The code uses JavaScript modules, which browsers only load from a web server, so double-clicking `index.html` does not work. With [Python](https://www.python.org) installed, run this in the project folder and open <http://localhost:8000>:
+
+```
+python -m http.server 8000
+```
+
+The Live Server extension for VS Code works too.
 
 ## Author
 

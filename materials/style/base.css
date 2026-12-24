@@ -1,0 +1,101 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Text and buttons grow with the board on large screens. */
+html {
+  font-size: max(100%, min(0.9vw, 1.5vh));
+}
+
+body {
+  --panel: rgb(255 255 255 / 92%);
+  --text: #1d3140;
+  --button: #e3eff4;
+  --button-hover: #c9e1ea;
+  --edge: #a9c6d2;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 1rem;
+  color: var(--text);
+  font-family: Jaro, sans-serif;
+  background: #2f8fb5 url('../images/backgrounds/pond.svg') center bottom / cover
+    fixed;
+}
+
+.dark {
+  --panel: rgb(14 20 40 / 92%);
+  --text: #eef3fa;
+  --button: #2b3659;
+  --button-hover: #3b4a78;
+  --edge: #151c33;
+
+  background-color: #35406b;
+  background-blend-mode: multiply;
+}
+
+.panel {
+  border-radius: 1rem;
+  background-color: var(--panel);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background-color: var(--button);
+  box-shadow: 0 3px 0 var(--edge);
+  color: var(--text);
+  font: 1.05rem Jaro, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--button-hover);
+}
+
+.button:active {
+  box-shadow: none;
+  transform: translateY(3px);
+}
+
+.button:focus-visible {
+  outline: 3px solid #f08c00;
+  outline-offset: 2px;
+}
+
+.button[aria-pressed='true'] {
+  background-color: #ffcf40;
+  box-shadow: 0 3px 0 #c8940a;
+  color: #1d3140;
+}
+
+@media (pointer: coarse) {
+  .button {
+    min-height: 44px;
+  }
+}
+
+/* Phones and small tablets held upright: square cells, full-width buttons. */
+@media (max-width: 46rem) and (orientation: portrait) {
+  body {
+    padding: 0.75rem;
+  }
+}
+
+/* Short windows, such as phones held sideways: the HUD moves beside the board. */
+@media (max-height: 40rem) and (orientation: landscape) {
+  body {
+    align-items: center;
+    padding: 0.5rem;
+  }
+}
