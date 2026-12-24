@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc4ea"/>
+      <stop offset="1" stop-color="#e6f5ee"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd6dc"/>
+      <stop offset="1" stop-color="#2f8fb5"/>
+    </linearGradient>
+    <g id="cloud" fill="#fff" opacity=".85">
+      <circle cx="0" cy="0" r="34"/><circle cx="42" cy="-20" r="44"/><circle cx="92" cy="-4" r="36"/>
+      <rect x="-34" y="0" width="162" height="34" rx="17"/>
+    </g>
+    <g id="tree">
+      <rect x="-7" y="-34" width="14" height="40" fill="#7d5b3c"/>
+      <circle cy="-74" r="46" fill="#4f9150"/>
+      <circle cx="-14" cy="-86" r="24" fill="#62a55c"/>
+    </g>
+    <g id="reeds">
+      <g fill="none" stroke="#3f7d45" stroke-width="7" stroke-linecap="round">
+        <path d="M0 0Q-8-70-34-120"/><path d="M14 0Q16-90 10-170"/><path d="M28 0Q34-70 58-130"/><path d="M42 0Q56-40 88-70"/>
+      </g>
+      <g stroke="#7b4f2c" stroke-width="15" stroke-linecap="round">
+        <path d="M10-170V-134"/><path d="M58-130L50-100"/>
+      </g>
+    </g>
+    <g id="lily">
+      <path d="M0 0L62-14A64 24 0 1 0 62 12Z" fill="#4da05a"/>
+      <path d="M0 0L-48-10M0 0L-40 13M0 0L8-20M0 0L8 21" stroke="#7cc47f" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="600" fill="url(#sky)"/>
+  <circle cx="1330" cy="150" r="104" fill="#fff3c4" opacity=".5"/>
+  <circle cx="1330" cy="150" r="66" fill="#ffe08a"/>
+  <use href="#cloud" x="180" y="170"/>
+  <use href="#cloud" x="690" y="110"/>
+  <use href="#cloud" x="1090" y="250"/>
+
+  <path d="M0 470Q220 300 470 430T930 400T1340 390T1600 430V640H0Z" fill="#a9d3a5"/>
+  <path d="M0 540Q260 430 560 520T1120 500T1600 510V680H0Z" fill="#83bf79"/>
+  <use href="#tree" x="120" y="530"/>
+  <use href="#tree" x="214" y="546"/>
+  <use href="#tree" x="1290" y="530"/>
+  <use href="#tree" x="1400" y="522"/>
+  <use href="#tree" x="1510" y="540"/>
+  <path d="M0 600Q400 540 800 590T1600 580V700H0Z" fill="#6cad5c"/>
+
+  <path d="M0 650Q400 610 800 640T1600 630V900H0Z" fill="url(#water)"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4">
+    <path d="M260 700q26-14 52 0t52 0"/><path d="M760 690q26-14 52 0t52 0"/><path d="M1220 710q26-14 52 0t52 0"/>
+    <path d="M520 780q32-16 64 0t64 0"/><path d="M980 800q32-16 64 0t64 0"/><path d="M180 850q32-16 64 0t64 0"/>
+  </g>
+  <use href="#lily" x="430" y="840"/>
+  <use href="#lily" x="860" y="760"/>
+  <use href="#lily" x="1270" y="830"/>
+  <use href="#reeds" x="60" y="900"/>
+  <use href="#reeds" x="1470" y="900"/>
+</svg>

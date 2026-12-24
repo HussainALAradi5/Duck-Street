@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <!-- Same frame and margins as the car pictures -->
+  <ellipse cx="250" cy="368" rx="190" ry="12" opacity=".45"/>
+  <g stroke="#000" stroke-width="5" stroke-linejoin="round">
+    <rect x="205" y="122" width="80" height="30" rx="5" fill="#fff"/>
+    <path d="M58 350V262Q58 238 84 236L122 232L150 168Q158 150 180 150H292Q312 150 324 166L368 232L420 242Q446 248 446 276V350Z" fill="#ffd21f"/>
+    <path d="M146 232L170 178Q174 170 184 170H232V232Z" fill="#d7ecee"/>
+    <path d="M250 170H288Q300 170 308 180L342 232H250Z" fill="#d7ecee"/>
+    <rect x="48" y="266" width="18" height="32" rx="4" fill="#c00"/>
+    <rect x="436" y="270" width="16" height="30" rx="6" fill="#fff6a8"/>
+    <g fill="#4d4d4d">
+      <circle cx="136" cy="332" r="42"/>
+      <circle cx="368" cy="332" r="42"/>
+    </g>
+    <g fill="#b3b3b3">
+      <circle cx="136" cy="332" r="18"/>
+      <circle cx="368" cy="332" r="18"/>
+    </g>
+  </g>
+  <path d="M70 256H436V270H70Z" fill="#fff"/>
+  <path d="M70 263H436" stroke="#000" stroke-width="14" stroke-dasharray="14 14"/>
+</svg>

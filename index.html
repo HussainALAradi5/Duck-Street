@@ -3,115 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="./script.js" defer></script>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Sofia"
-    />
+    <title>Duck Street</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap"
     />
-
     <link rel="stylesheet" href="./materials/style/style.css" />
-    <title>Game Board</title>
+    <script src="./script.js" defer></script>
   </head>
-  <body>
-    <div class="game">
-      <div class=".buttons">
-        <button id="darkMode">dark mode</button>
-        <button id="level1">level-1</button>
-        <button id="level2">level-2</button>
-        <button id="level3">level-3</button>
-        <button id="secondHTML">the rules</button>
-      </div>
-
-      <div class="row" id="firstRow">
-        <div class="cell" id="r1C1">
-          <img id="duck" src="./materials/images/Duck.png" alt="Duck" />
+  <body class="game-page">
+    <main class="game">
+      <header class="panel hud">
+        <div class="hud-group">
+          <p class="score score-win">winning score <strong id="win">0</strong></p>
+          <p class="score score-death">death score <strong id="death">0</strong></p>
         </div>
-        <div class="cell" id="r1C2"></div>
-        <div class="cell" id="r1C3"></div>
-        <div class="cell" id="r1C4"></div>
-        <div class="cell" id="r1C5"></div>
-        <div class="cell" id="r1C6"></div>
-        <div class="cell" id="r1C7"></div>
-        <div class="cell" id="r1C8"></div>
+        <div class="hud-group" role="group" aria-label="level">
+          <button class="button" data-level="1">level-1</button>
+          <button class="button" data-level="2">level-2</button>
+          <button class="button" data-level="3">level-3</button>
+        </div>
+        <div class="hud-group">
+          <button class="button" id="darkMode">dark mode</button>
+          <a class="button" href="./second.html">the rules</a>
+        </div>
+      </header>
+      <div class="board" id="board">
+        <img class="duck" id="duck" src="./materials/images/Duck.png" alt="Duck" />
       </div>
-      <div class="row" id="secondRow">
-        <div class="cell" id="r2C1"></div>
-        <div class="cell" id="r2C2"></div>
-        <div class="cell" id="r2C3"></div>
-        <div class="cell" id="r2C4"></div>
-        <div class="cell" id="r2C5"></div>
-        <div class="cell" id="r2C6"></div>
-        <div class="cell" id="r2C7"></div>
-        <div class="cell" id="r2C8"></div>
-      </div>
-      <div class="row" id="thirdRow">
-        <div class="cell" id="r3C1"></div>
-        <div class="cell" id="r3C2"></div>
-        <div class="cell" id="r3C3"></div>
-        <div class="cell" id="r3C4"></div>
-        <div class="cell" id="r3C5"></div>
-        <div class="cell" id="r3C6"></div>
-        <div class="cell" id="r3C7"></div>
-        <div class="cell" id="r3C8"></div>
-      </div>
-      <div class="row" id="fourthRow">
-        <div class="cell" id="r4C1"></div>
-        <div class="cell" id="r4C2"></div>
-        <div class="cell" id="r4C3"></div>
-        <div class="cell" id="r4C4"></div>
-        <div class="cell" id="r4C5"></div>
-        <div class="cell" id="r4C6"></div>
-        <div class="cell" id="r4C7"></div>
-        <div class="cell" id="r4C8"></div>
-      </div>
-      <div class="row" id="fifthRow">
-        <div class="cell" id="r5C1"></div>
-        <div class="cell" id="r5C2"></div>
-        <div class="cell" id="r5C3"></div>
-        <div class="cell" id="r5C4"></div>
-        <div class="cell" id="r5C5"></div>
-        <div class="cell" id="r5C6"></div>
-        <div class="cell" id="r5C7"></div>
-        <div class="cell" id="r5C8"></div>
-      </div>
-      <div class="row" id="sixth">
-        <div class="cell" id="r6C1"></div>
-        <div class="cell" id="r6C2"></div>
-        <div class="cell" id="r6C3"></div>
-        <div class="cell" id="r6C4"></div>
-        <div class="cell" id="r6C5"></div>
-        <div class="cell" id="r6C6"></div>
-        <div class="cell" id="r6C7"></div>
-        <div class="cell" id="r6C8"></div>
-      </div>
-      <div class="row" id="ocean">
-        <div class="cell" id="r7C1"></div>
-        <div class="cell" id="r7C2"></div>
-        <div class="cell" id="r7C3"></div>
-        <div class="cell" id="r7C4"></div>
-        <div class="cell" id="r7C5"></div>
-        <div class="cell" id="r7C6"></div>
-        <div class="cell" id="r7C7"></div>
-        <div class="cell" id="r7C8"></div>
-      </div>
-    </div>
-    <div id="additions">
-      <ul>
-        <li>
-          <h1>winning score: &nbsp;&nbsp;&nbsp;</h1>
-          <p id="win">0</p>
-        </li>
-        <li>
-          <h1>death score:</h1>
-          <p id="death">0</p>
-        </li>
-      </ul>
-    </div>
+    </main>
   </body>
 </html>
