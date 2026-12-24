@@ -1,61 +1,64 @@
-# Duck Streat
+# Duck Street
 
-## Date: 5/5/2024
+A small browser game inspired by Frogger. You are a duck who wants to reach the water: cross the street without getting hit by a car.
 
-### By: Hussain Al Aradi
+![Duck Street in light mode](./materials/images/Gameplay/light-mode.jpg)
 
-#### [Gmail](hussainAlAradi.ha@gmail.com) | [GitHub](https://github.com/HussainALAradi5) | [LinkedIn](https://www.linkedin.com/in/hussain-ahmed-ali-al-aradi-292182292/)
+![Duck Street in dark mode](./materials/images/Gameplay/dark-mode.jpg)
 
----
+## How to play
 
-### **_Description_**
+Open `index.html` in a browser. There is nothing to install or build. You need a keyboard.
 
-#### this project is a nice game, you will play as a duck who went to reach the water in order to win, but you must avoid the cars in order to reach your goal.
+| Key                | Move  |
+| ------------------ | ----- |
+| `W` or arrow up    | up    |
+| `S` or arrow down  | down  |
+| `A` or arrow left  | left  |
+| `D` or arrow right | right |
 
----
+- Each key press moves the duck one step; holding a key does not repeat it.
+- Reaching the water adds 1 to the winning score.
+- Touching a car adds 1 to the death score.
+- After either one, the duck goes back to the start and a new round begins.
 
-### **_Technologies Used_**
+## Levels
 
-- JS
-- CSS(for design)
-- HTML
+| Level | Cars                | Cars move every |
+| ----- | ------------------- | --------------- |
+| 1     | all drive left      | 1.5 seconds     |
+| 2     | drive in both ways  | 1.5 seconds     |
+| 3     | drive in both ways  | 1.25 seconds    |
 
----
+## Features
 
-### **_Getting Started_**
+- Three levels
+- Random car colors
+- Winning and death scores
+- Dark mode
 
-##### just play the game and enjoy it
+Future idea: random events, such as a bus or a bull.
 
----
+## Built with
 
-### **_Screenshots_**
+HTML, CSS and plain JavaScript.
 
-##### image header 1
+| File                             | What it holds                   |
+| -------------------------------- | ------------------------------- |
+| `index.html`                     | the game page                   |
+| `second.html`                    | the rules page                  |
+| `script.js`                      | the game logic                  |
+| `materials/style/style.css`      | the styles for both pages       |
+| `materials/images/backgrounds/`  | the street and pond backgrounds |
 
-![intro](./materials/images/Gameplay/01.png)
+## Author
 
-##### image header 2
+Hussain Al Aradi, 5/5/2024
 
-## ![videos:](./materials/images/Gameplay/01.gif)
+[Gmail](mailto:hussainAlAradi.ha@gmail.com) | [GitHub](https://github.com/HussainALAradi5) | [LinkedIn](https://www.linkedin.com/in/hussain-ahmed-ali-al-aradi-292182292/)
 
-## ![videos:](./materials/images/Gameplay/02.gif)
+## Credits
 
-### **_Future Updates_**
-
-- [x] add random cars color
-- [ ] maybe some random events(bus/bull)
-- [x] duck movement
-- [x] winning score
-- [x] death score
-
----
-
-### **_Credits_**
-
-##### my instructors and my colluge(Jasim Khalef,abdulla hisham,yusif zaman and other friends ) who help me in the CSS part
-
-##### inspired by:the frogger video game
-
-##### google for photos
-
----
+- My instructors, and my colleagues Jasim Khalef, Abdulla Hisham, Yusif Zaman and other friends, who helped me with the CSS
+- Inspired by the Frogger video game
+- Car and duck pictures from Google

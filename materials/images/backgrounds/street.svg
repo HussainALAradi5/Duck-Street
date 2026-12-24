@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" preserveAspectRatio="none">
+  <!-- Matches the board grid: water 0-200, five 100-high lanes 200-700, grass 700-800 -->
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f86b8"/>
+      <stop offset="1" stop-color="#5cc9d6"/>
+    </linearGradient>
+    <pattern id="waves" width="160" height="56" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".32">
+        <path d="M14 16q12-9 24 0t24 0"/>
+        <path d="M96 42q10-8 20 0t20 0"/>
+      </g>
+    </pattern>
+    <pattern id="asphalt" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#454b57"/>
+      <g fill="#535a67">
+        <circle cx="8" cy="12" r="1.4"/><circle cx="38" cy="6" r="1"/><circle cx="55" cy="26" r="1.5"/>
+        <circle cx="22" cy="34" r="1"/><circle cx="44" cy="46" r="1.3"/><circle cx="12" cy="56" r="1.1"/>
+      </g>
+      <g fill="#3a404b">
+        <circle cx="26" cy="18" r="1.3"/><circle cx="48" cy="14" r="1"/><circle cx="6" cy="38" r="1.4"/>
+        <circle cx="34" cy="56" r="1.2"/><circle cx="58" cy="54" r="1"/>
+      </g>
+    </pattern>
+    <pattern id="kerb" width="80" height="14" patternUnits="userSpaceOnUse">
+      <rect width="80" height="14" fill="#d3d6da"/>
+      <rect width="2" height="14" fill="#a4a9b1"/>
+      <rect y="11" width="80" height="3" fill="#a4a9b1"/>
+    </pattern>
+    <pattern id="grass" width="96" height="48" patternUnits="userSpaceOnUse">
+      <rect width="96" height="48" fill="#79b851"/>
+      <g fill="none" stroke="#5f9c3c" stroke-width="3" stroke-linecap="round">
+        <path d="M14 18l-4-8M14 18v-10M14 18l4-8"/>
+        <path d="M62 40l-4-8M62 40v-10M62 40l4-8"/>
+      </g>
+    </pattern>
+    <g id="lily">
+      <path d="M0 0L30-7A31 14 0 1 0 30 6Z" fill="#4da05a"/>
+      <path d="M0 0L-24-5M0 0L-20 7M0 0L4-12M0 0L4 12" stroke="#7cc47f" stroke-width="2"/>
+    </g>
+    <g id="reeds">
+      <g fill="none" stroke="#4c8a3f" stroke-width="5" stroke-linecap="round">
+        <path d="M0 0Q-4-30-14-52"/><path d="M8 0Q8-40 6-72"/><path d="M16 0Q20-30 32-50"/>
+      </g>
+      <g stroke="#7b4f2c" stroke-width="10" stroke-linecap="round">
+        <path d="M6-72V-54"/><path d="M32-50L28-38"/>
+      </g>
+    </g>
+    <g id="flower">
+      <g fill="#fff"><circle cx="-5" r="5"/><circle cx="5" r="5"/><circle cy="-5" r="5"/><circle cy="5" r="5"/></g>
+      <circle r="4" fill="#ffc83d"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="200" fill="url(#water)"/>
+  <rect width="1280" height="150" fill="url(#waves)"/>
+  <use href="#lily" x="250" y="62"/>
+  <use href="#lily" x="318" y="92"/>
+  <use href="#lily" x="860" y="50"/>
+  <use href="#lily" x="1090" y="100"/>
+  <g transform="translate(884 38)">
+    <path d="M-16 0Q-14-14 0-20Q14-14 16 0Q0 8-16 0Z" fill="#f7a8c4"/>
+    <path d="M-7 2Q-7-10 0-18Q7-10 7 2Z" fill="#fbd0de"/>
+  </g>
+
+  <path d="M0 154Q80 138 160 152T320 152T480 152T640 152T800 152T960 152T1120 152T1280 152V200H0Z" fill="#fff" opacity=".65"/>
+  <path d="M0 164Q80 148 160 162T320 162T480 162T640 162T800 162T960 162T1120 162T1280 162V200H0Z" fill="#ecd59b"/>
+  <g fill="#cdb173">
+    <circle cx="120" cy="176" r="3"/><circle cx="410" cy="180" r="2"/><circle cx="590" cy="174" r="3"/>
+    <circle cx="770" cy="179" r="2"/><circle cx="1010" cy="175" r="3"/><circle cx="1190" cy="180" r="2"/>
+  </g>
+  <use href="#reeds" x="40" y="176"/>
+  <use href="#reeds" x="690" y="178"/>
+  <use href="#reeds" x="1216" y="176"/>
+
+  <rect y="200" width="1280" height="500" fill="url(#asphalt)"/>
+  <rect y="186" width="1280" height="14" fill="url(#kerb)"/>
+  <g fill="none" stroke="#f3f4f6" stroke-width="5">
+    <path d="M0 210H1280M0 690H1280"/>
+    <path d="M40 300H1280M40 400H1280M40 500H1280M40 600H1280" stroke-dasharray="80 80" opacity=".75"/>
+  </g>
+
+  <rect y="700" width="1280" height="100" fill="url(#grass)"/>
+  <rect y="700" width="1280" height="14" fill="url(#kerb)"/>
+  <use href="#flower" x="238" y="768"/>
+  <use href="#flower" x="268" y="780"/>
+  <use href="#flower" x="560" y="744"/>
+  <use href="#flower" x="846" y="774"/>
+  <use href="#flower" x="1130" y="746"/>
+  <use href="#flower" x="1160" y="762"/>
+</svg>
