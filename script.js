@@ -1,15 +1,48 @@
 const COLUMNS = 8
 const WATER_ROW = 1
 const START_ROW = 7
-const LANES = [2, 3, 4, 5, 6]
 const CAR_COLORS = ['red', 'green', 'purple', 'blue']
 const LEFT = -1
 const RIGHT = 1
 
+const CAR = { name: 'car', length: 1 } // Cars get a random color.
+const TAXI = { name: 'taxi', length: 1, image: 'taxi.svg' }
+const TRUCK = { name: 'truck', length: 2, image: 'truck.svg' }
+const BUS = { name: 'bus', length: 2, image: 'bus.svg' }
+
+// Lanes run from the water down to the grass. A lane moves one column every
+// `ticks` timer ticks, so a lower number is a faster lane.
 const LEVELS = {
-  1: { stepMs: 1500, isTwoWay: false },
-  2: { stepMs: 1500, isTwoWay: true },
-  3: { stepMs: 1250, isTwoWay: true }
+  1: {
+    tickMs: 1500,
+    lanes: [
+      { type: CAR, count: 1, direction: LEFT, ticks: 1 },
+      { type: CAR, count: 1, direction: LEFT, ticks: 1 },
+      { type: CAR, count: 1, direction: LEFT, ticks: 1 },
+      { type: CAR, count: 1, direction: LEFT, ticks: 1 },
+      { type: CAR, count: 1, direction: LEFT, ticks: 1 }
+    ]
+  },
+  2: {
+    tickMs: 400,
+    lanes: [
+      { type: CAR, count: 2, direction: LEFT, ticks: 3 },
+      { type: TRUCK, count: 1, direction: RIGHT, ticks: 4 },
+      { type: TAXI, count: 1, direction: LEFT, ticks: 2 },
+      { type: TRUCK, count: 1, direction: RIGHT, ticks: 4 },
+      { type: CAR, count: 2, direction: LEFT, ticks: 3 }
+    ]
+  },
+  3: {
+    tickMs: 500,
+    lanes: [
+      { type: CAR, count: 2, direction: LEFT, ticks: 2 },
+      { type: BUS, count: 2, direction: RIGHT, ticks: 3 },
+      { type: CAR, count: 1, direction: LEFT, ticks: 1 },
+      { type: BUS, count: 2, direction: RIGHT, ticks: 3 },
+      { type: CAR, count: 2, direction: LEFT, ticks: 2 }
+    ]
+  }
 }
 
 const MOVES = {
@@ -34,44 +67,73 @@ const duck = {
   row: START_ROW,
   column: 1
 }
-let cars = []
-let carTimer
+let vehicles = []
+let trafficTimer
+let tick = 0
 let level
 let wins = 0
 let deaths = 0
 
-const place = ({ element, row, column }) => {
-  element.style.gridRow = row
-  element.style.gridColumn = column
+const placeDuck = () => {
+  duck.element.style.gridRow = duck.row
+  duck.element.style.gridColumn = duck.column
 }
 
-const createCar = (row) => {
-  const direction = LEVELS[level].isTwoWay && row % 2 === 1 ? RIGHT : LEFT
-  const color = CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)]
+const placeVehicle = ({ element, column }) => {
+  element.style.setProperty('--column', column)
+}
+
+const randomCarImage = () =>
+  `${CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)]}.png`
+
+// Long vehicles drive in from outside the board, so their columns start below 1.
+const wrapColumn = (column, length) => {
+  const first = 2 - length
+  const total = COLUMNS + length - 1
+  return ((column - first + total) % total) + first
+}
+
+const createVehicle = (lane, row, index) => {
+  const { type, count, direction, ticks } = lane
+  const spacing = Math.floor(COLUMNS / count)
+  const start = direction === LEFT ? COLUMNS : 1
   const element = document.createElement('img')
-  element.src = `./materials/images/${color}.png`
-  element.alt = `${color} car`
-  element.className = direction === LEFT ? 'car car-left' : 'car'
+  element.src = `./materials/images/${type.image ?? randomCarImage()}`
+  element.alt = type.name
+  element.className = 'vehicle'
+  element.classList.toggle('vehicle-left', direction === LEFT)
+  element.classList.toggle('vehicle-long', type.length > 1)
+  element.style.gridRow = `${row} / ${row + 1}`
+  element.style.setProperty('--length', type.length)
 
-  const car = { element, row, column: direction === LEFT ? COLUMNS : 1, direction }
-  place(car)
+  const column = wrapColumn(start + direction * index * spacing, type.length)
+  const vehicle = { element, row, column, length: type.length, direction, ticks }
+  placeVehicle(vehicle)
   board.append(element)
-  return car
+  return vehicle
 }
+
+const createLane = (lane, index) =>
+  Array.from({ length: lane.count }, (_, vehicleIndex) =>
+    createVehicle(lane, WATER_ROW + 1 + index, vehicleIndex)
+  )
 
 const startRound = () => {
-  clearInterval(carTimer)
-  cars.forEach(({ element }) => element.remove())
-  cars = LANES.map(createCar)
+  const { lanes, tickMs } = LEVELS[level]
+  clearInterval(trafficTimer)
+  vehicles.forEach(({ element }) => element.remove())
+  vehicles = lanes.flatMap(createLane)
+  tick = 0
   duck.row = START_ROW
   duck.column = 1
-  place(duck)
-  carTimer = setInterval(moveCars, LEVELS[level].stepMs)
+  placeDuck()
+  trafficTimer = setInterval(moveTraffic, tickMs)
 }
 
 const checkHit = () => {
-  const isHit = cars.some(
-    ({ row, column }) => row === duck.row && column === duck.column
+  const isHit = vehicles.some(
+    ({ row, column, length }) =>
+      row === duck.row && duck.column >= column && duck.column < column + length
   )
   if (!isHit) return
 
@@ -80,12 +142,17 @@ const checkHit = () => {
   startRound()
 }
 
-const moveCars = () => {
-  cars.forEach((car) => {
-    // Leaving one side of the street brings the car back on the other side.
-    car.column = ((car.column - 1 + car.direction + COLUMNS) % COLUMNS) + 1
-    place(car)
-  })
+const moveTraffic = () => {
+  tick++
+  vehicles
+    .filter(({ ticks }) => tick % ticks === 0)
+    .forEach((vehicle) => {
+      vehicle.column = wrapColumn(
+        vehicle.column + vehicle.direction,
+        vehicle.length
+      )
+      placeVehicle(vehicle)
+    })
   checkHit()
 }
 
@@ -103,7 +170,7 @@ const moveDuck = (move) => {
 
   duck.row = row
   duck.column = column
-  place(duck)
+  placeDuck()
   checkHit()
 }
 

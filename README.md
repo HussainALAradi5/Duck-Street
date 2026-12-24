@@ -1,6 +1,6 @@
 # Duck Street
 
-A small browser game inspired by Frogger. You are a duck who wants to reach the water: cross the street without getting hit by a car.
+A small browser game inspired by Frogger. You are a duck who wants to reach the water: cross the street without getting hit by the traffic.
 
 ![Duck Street in light mode](./materials/images/Gameplay/light-mode.jpg)
 
@@ -19,25 +19,28 @@ Open `index.html` in a browser. There is nothing to install or build. You need a
 
 - Each key press moves the duck one step; holding a key does not repeat it.
 - Reaching the water adds 1 to the winning score.
-- Touching a car adds 1 to the death score.
+- Touching a car, taxi, truck or bus adds 1 to the death score.
 - After either one, the duck goes back to the start and a new round begins.
 
 ## Levels
 
-| Level | Cars                | Cars move every |
-| ----- | ------------------- | --------------- |
-| 1     | all drive left      | 1.5 seconds     |
-| 2     | drive in both ways  | 1.5 seconds     |
-| 3     | drive in both ways  | 1.25 seconds    |
+| Level | Traffic                                                                                   |
+| ----- | ----------------------------------------------------------------------------------------- |
+| 1     | One car in every lane, all driving left at the same slow speed                            |
+| 2     | Two-way street with more cars, slow long trucks and a fast taxi                           |
+| 3     | Two-way street with two long buses in each bus lane, faster cars and one very fast car    |
+
+Trucks and buses take up two columns, so they are harder to get around. Each level's lanes are listed in `LEVELS` at the top of `script.js`.
 
 ## Features
 
-- Three levels
+- Three levels with different traffic
 - Random car colors
 - Winning and death scores
 - Dark mode
+- Layout that fits phones, tablets and large screens
 
-Future idea: random events, such as a bus or a bull.
+Future idea: random events, such as a bull.
 
 ## Built with
 
